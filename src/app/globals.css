@@ -1,0 +1,180 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #0a0a0a;
+  --green-terminal: #00ff41;
+  --cyan-accent: #00d4ff;
+  --red-neon: #ff0040;
+  --amber-warning: #ffaa00;
+  --purple-meta: #a855f7;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #00ff4130 transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #00ff4130;
+  border-radius: 3px;
+}
+
+body {
+  background: var(--bg-primary);
+  color: #e0e0e0;
+  font-family: 'IBM Plex Mono', 'JetBrains Mono', monospace;
+}
+
+/* Scanlines overlay */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 255, 65, 0.015) 2px,
+    rgba(0, 255, 65, 0.015) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Grid background */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(0, 255, 65, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 65, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Glitch effect */
+@keyframes glitch {
+  0%, 100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+  10% { clip-path: inset(20% 0 60% 0); transform: translate(-2px, 2px); }
+  20% { clip-path: inset(60% 0 10% 0); transform: translate(2px, -2px); }
+  30% { clip-path: inset(40% 0 30% 0); transform: translate(-1px, 1px); }
+  40% { clip-path: inset(80% 0 5% 0); transform: translate(1px, -1px); }
+  50% { clip-path: inset(10% 0 70% 0); transform: translate(0); }
+}
+
+.glitch-text {
+  position: relative;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.glitch-text::before {
+  color: var(--cyan-accent);
+  animation: glitch 3s infinite;
+  z-index: -1;
+}
+
+.glitch-text::after {
+  color: var(--red-neon);
+  animation: glitch 3s infinite reverse;
+  z-index: -1;
+}
+
+/* Glow effect */
+.glow-green {
+  box-shadow: 0 0 5px rgba(0, 255, 65, 0.2), 0 0 20px rgba(0, 255, 65, 0.1);
+}
+
+.glow-cyan {
+  box-shadow: 0 0 5px rgba(0, 212, 255, 0.2), 0 0 20px rgba(0, 212, 255, 0.1);
+}
+
+.text-glow-green {
+  text-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
+}
+
+.text-glow-cyan {
+  text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+}
+
+/* Dashed border animation */
+@keyframes dash-border {
+  0% { background-position: 0 0, 100% 0, 100% 100%, 0 100%; }
+  100% { background-position: 100% 0, 100% 100%, 0 100%, 0 0; }
+}
+
+.animated-border {
+  background-image:
+    linear-gradient(90deg, var(--green-terminal) 50%, transparent 50%),
+    linear-gradient(0deg, var(--green-terminal) 50%, transparent 50%),
+    linear-gradient(90deg, var(--green-terminal) 50%, transparent 50%),
+    linear-gradient(0deg, var(--green-terminal) 50%, transparent 50%);
+  background-size: 10px 1px, 1px 10px, 10px 1px, 1px 10px;
+  background-position: 0 0, 100% 0, 100% 100%, 0 100%;
+  background-repeat: no-repeat;
+  animation: dash-border 4s linear infinite;
+}
+
+/* Pulse animation for high risk */
+@keyframes pulse-red {
+  0%, 100% { box-shadow: 0 0 5px rgba(255, 0, 64, 0.3); }
+  50% { box-shadow: 0 0 20px rgba(255, 0, 64, 0.6); }
+}
+
+.pulse-danger {
+  animation: pulse-red 2s ease-in-out infinite;
+}
+
+/* Floating particles */
+@keyframes float {
+  0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-100vh) translateX(20px); opacity: 0; }
+}
+
+.particle {
+  position: fixed;
+  width: 2px;
+  height: 2px;
+  background: var(--green-terminal);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  z-index: -1;
+}
+
+/* Typing cursor */
+@keyframes blink-cursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.cursor-blink {
+  animation: blink-cursor 0.8s step-end infinite;
+}
+
+/* Line clamp */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
