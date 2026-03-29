@@ -149,15 +149,22 @@ function DashboardContent() {
                     <h1 className="font-heading text-4xl md:text-5xl font-black tracking-tight leading-tight mt-6">
                       {t('hero.title')}
                     </h1>
-                    <p className="text-gray-500 mt-3 text-sm font-mono tracking-wide">
+                    <p className="text-gray-300 mt-3 text-base max-w-lg leading-relaxed">
                       {t('hero.subtitle')}
+                    </p>
+                    <p className="text-gray-600 mt-2 text-xs font-mono tracking-wide">
+                      {t('hero.stats')}
                     </p>
                   </div>
                   <div className="flex-shrink-0 bg-white/5 border border-white/10 rounded-xl px-5 py-4 font-mono text-sm">
                     <p className="text-xs text-gray-600 mb-1">{t('hero.protocolTag')}</p>
                     <p className="text-emerald-400">MAP app=carbonchain</p>
                     <p className="text-xs text-gray-600 mt-2 mb-1">{t('hero.network')}</p>
-                    <p className="text-white">Bitcoin SV Mainnet</p>
+                    <p className="text-white">BSV Mainnet</p>
+                    <div className="mt-2 flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                      <span className="text-xs text-emerald-400">Running</span>
+                    </div>
                   </div>
                 </div>
                 <MetricsGrid stats={stats} loading={isLoading} />

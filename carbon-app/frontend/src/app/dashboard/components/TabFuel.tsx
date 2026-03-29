@@ -73,7 +73,12 @@ export default function TabFuel() {
     { depositTxid: 'b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3', alias: null, amountSats: 5_000_000, satsSpent: 5_000_000, txsGenerated: 240_000, co2Recorded: 18.5, status: 'depleted', depositedAt: Date.now() - 86_400_000 * 7 },
   ];
 
-  const DEMO_ADDRESS: AddressInfo | null = null;
+  const DEMO_ADDRESS: AddressInfo = {
+    address: '1G7CDsHkmMDjBYMVonzq8B5U3x5Cy1rfLP',
+    network: 'mainnet',
+    costPerTx: 20,
+    minDeposit: 546,
+  };
 
   const [stats, setStats] = useState<FuelStats | null>(null);
   const [donors, setDonors] = useState<DonorSummary[]>([]);
@@ -89,12 +94,12 @@ export default function TabFuel() {
       ]).then(([s, d, a]) => {
         setStats(s || DEMO_STATS);
         setDonors(d?.donors || DEMO_DONORS);
-        setAddressInfo(a || null);
+        setAddressInfo(a || DEMO_ADDRESS);
       });
     } else {
       setStats(DEMO_STATS);
       setDonors(DEMO_DONORS);
-      setAddressInfo(null);
+      setAddressInfo(DEMO_ADDRESS);
     }
   }, []);
 
@@ -141,12 +146,8 @@ export default function TabFuel() {
                 </button>
               </div>
             ) : (
-              <div className="bg-black/30 border border-amber-500/20 rounded-lg p-4">
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="w-2 h-2 rounded-full bg-amber-500" />
-                  <p className="text-xs text-amber-400 font-semibold">Public Preview</p>
-                </div>
-                <p className="text-gray-400 text-sm">{t('fuel.demoNotice')}</p>
+              <div className="bg-black/30 border border-white/10 rounded-lg p-4">
+                <p className="text-gray-600 text-sm">{t('fuel.demoNotice')}</p>
               </div>
             )}
           </div>

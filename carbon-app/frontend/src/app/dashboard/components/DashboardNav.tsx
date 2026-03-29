@@ -80,9 +80,9 @@ export default function DashboardNav({ lastRefreshed, activeTab, onTabChange }: 
               {t('nav.updated')} {timeAgo(lastRefreshed)}
             </span>
           )}
-          <span className="inline-flex items-center gap-1.5 border border-white/10 bg-white/5 rounded-full px-3 py-1 text-xs text-gray-500 font-semibold">
-            <span className="w-1.5 h-1.5 rounded-full bg-gray-600 inline-block" />
-            {t('nav.readOnly')}
+          <span className="inline-flex items-center gap-1.5 border border-emerald-500/20 bg-emerald-500/5 rounded-full px-3 py-1 text-xs text-emerald-400 font-semibold">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse inline-block" />
+            Mainnet
           </span>
         </div>
       </div>

@@ -15,17 +15,21 @@ const translations = {
   'oracle.mainnet': { en: 'BSV Mainnet', es: 'BSV Mainnet' },
   'oracle.block': { en: 'Block', es: 'Bloque' },
   'oracle.connecting': { en: 'connecting…', es: 'conectando…' },
-  'oracle.online': { en: 'Oracle online', es: 'Oracle en línea' },
-  'oracle.offline': { en: 'Oracle offline', es: 'Oracle desconectado' },
-  'oracle.notConfigured': { en: 'Oracle not configured', es: 'Oracle no configurado' },
-  'oracle.readOnly': { en: 'read-only', es: 'solo lectura' },
+  'oracle.online': { en: 'Oracle synced', es: 'Oracle sincronizado' },
+  'oracle.offline': { en: 'Public read-only mode', es: 'Modo público solo lectura' },
+  'oracle.notConfigured': { en: 'Public read-only mode', es: 'Modo público solo lectura' },
+  'oracle.readOnly': { en: 'Mainnet', es: 'Mainnet' },
   'oracle.viaWoc': { en: 'via WoC', es: 'vía WoC' },
 
   // ── Hero ──
-  'hero.title': { en: 'Public Dashboard', es: 'Panel Público' },
+  'hero.title': { en: 'POT — Proof of Tag', es: 'POT — Proof of Tag' },
   'hero.subtitle': {
-    en: '856 sensors · 48,291 readings · every record anchored on BSV',
-    es: '856 sensores · 48.291 lecturas · cada registro anclado en BSV',
+    en: 'Turns real-world data into independently verifiable blockchain evidence.',
+    es: 'Convierte datos del mundo real en evidencia blockchain verificable de forma independiente.',
+  },
+  'hero.stats': {
+    en: '856 sensors · 48,291 readings · running on BSV Mainnet',
+    es: '856 sensores · 48.291 lecturas · corriendo en BSV Mainnet',
   },
   'hero.protocolTag': { en: 'Protocol tag', es: 'Tag de protocolo' },
   'hero.network': { en: 'Network', es: 'Red' },
@@ -255,7 +259,7 @@ const translations = {
   // ── Tab: About ──
   'about.badge': { en: 'Built on BSV Blockchain', es: 'Construido en BSV Blockchain' },
   'about.tagline': { en: 'Verifiable Evidence. Public Proof. Zero Trust Required.', es: 'Evidencia Verificable. Prueba Pública. Sin Confianza Necesaria.' },
-  'about.subtitle': { en: 'Infrastructure for verifiable environmental and supply chain data on BSV', es: 'Infraestructura de datos ambientales y de cadena de suministro verificables en BSV' },
+  'about.subtitle': { en: 'CarbonChain is the first public implementation of the Proof of Tag protocol on BSV', es: 'CarbonChain es la primera implementación pública del protocolo Proof of Tag en BSV' },
   'about.problemTitle': { en: 'The Problem', es: 'El Problema' },
   'about.solutionTitle': { en: 'The Solution', es: 'La Solución' },
   'about.doubleCounting': { en: 'No Public Proof', es: 'Sin Prueba Pública' },

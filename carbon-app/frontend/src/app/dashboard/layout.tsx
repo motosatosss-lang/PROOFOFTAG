@@ -20,12 +20,12 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'CarbonChain — Public Dashboard',
+  title: 'CarbonChain — POT Proof of Tag | Verifiable Evidence on BSV',
   description:
-    'Read-only view of CarbonChain environmental evidence on the BSV blockchain. No account, no wallet, no trust required.',
+    'Real-world environmental data turned into independently verifiable blockchain evidence. Running on BSV Mainnet.',
   openGraph: {
-    title: 'CarbonChain Public Dashboard',
-    description: 'Environmental evidence anchored on the BSV blockchain — publicly verifiable.',
+    title: 'CarbonChain — Proof of Tag',
+    description: 'Turns real-world data into independently verifiable blockchain evidence.',
     type: 'website',
   },
 };

@@ -7,8 +7,8 @@ import { AuthProvider } from '@/components/AuthGuard';
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'Carbon-Flow | Creditos de Carbono en BSV',
-  description: 'Tokenizacion de creditos de carbono en tiempo real sobre Bitcoin SV',
+  title: 'CarbonChain — Verifiable Evidence Infrastructure',
+  description: 'Real-world environmental data anchored on the BSV blockchain. Independently verifiable by anyone.',
 };
 
 export default function RootLayout({

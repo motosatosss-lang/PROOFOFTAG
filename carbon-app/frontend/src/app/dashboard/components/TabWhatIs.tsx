@@ -46,7 +46,7 @@ export default function TabWhatIs() {
       <div className="text-center">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 text-xs font-medium mb-6">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-          Verifiable Evidence Protocol
+          POT — Proof of Tag Protocol
         </div>
         <h2 className="font-heading text-3xl md:text-5xl font-black mb-6">{t('whatIs.title')}</h2>
         <p className="text-lg text-gray-300 max-w-2xl mx-auto mb-4">{t('whatIs.subtitle')}</p>
