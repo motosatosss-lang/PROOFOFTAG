@@ -3,6 +3,7 @@ export type Lang = 'en' | 'es';
 const translations = {
   // ── Nav & Global ──
   'nav.dashboard': { en: 'Dashboard', es: 'Panel' },
+  'nav.whatIs': { en: 'What is CarbonChain', es: 'Que es CarbonChain' },
   'nav.impact': { en: 'Impact', es: 'Impacto' },
   'nav.fuel': { en: 'Fuel', es: 'Combustible' },
   'nav.prooftag': { en: 'ProofTag', es: 'ProofTag' },
@@ -29,8 +30,8 @@ const translations = {
   // ── Hero ──
   'hero.title': { en: 'Public Dashboard', es: 'Panel Publico' },
   'hero.subtitle': {
-    en: 'Live view of CarbonChain activity on the BSV blockchain. No login, no wallet, no trust required — every record is independently verifiable.',
-    es: 'Vista en vivo de la actividad de CarbonChain en la blockchain BSV. Sin login, sin wallet, sin confianza necesaria — cada registro es verificable de forma independiente.',
+    en: '856 sensors · 48,291 readings · every record anchored on BSV',
+    es: '856 sensores · 48,291 lecturas · cada registro anclado en BSV',
   },
   'hero.protocolTag': { en: 'Protocol tag', es: 'Tag de protocolo' },
   'hero.network': { en: 'Network', es: 'Red' },
@@ -257,6 +258,80 @@ const translations = {
   'about.realTimeVerificationDesc': { en: '60+ TPS, sub-second proofs', es: '60+ TPS, pruebas en menos de un segundo' },
   'about.directMarket': { en: 'Direct Market', es: 'Mercado Directo' },
   'about.directMarketDesc': { en: 'P2P trading, 1% vs 30-40%', es: 'Comercio P2P, 1% vs 30-40%' },
+
+  // ── Tab: What is CarbonChain ──
+  'whatIs.title': { en: 'What is CarbonChain?', es: 'Que es CarbonChain?' },
+  'whatIs.subtitle': {
+    en: 'Verifiable environmental evidence infrastructure on the BSV blockchain',
+    es: 'Infraestructura de evidencia ambiental verificable en la blockchain BSV',
+  },
+  'whatIs.intro': {
+    en: 'CarbonChain is a protocol that records environmental data — CO2, temperature, humidity — as immutable evidence on a public blockchain. Every record is independently verifiable by anyone, anywhere, without trusting us.',
+    es: 'CarbonChain es un protocolo que registra datos ambientales — CO2, temperatura, humedad — como evidencia inmutable en una blockchain publica. Cada registro es verificable de forma independiente por cualquier persona, en cualquier lugar, sin confiar en nosotros.',
+  },
+  'whatIs.prooftagTitle': { en: 'ProofTag: Supply Chain Verification', es: 'ProofTag: Verificacion de Cadena de Suministro' },
+  'whatIs.prooftagDesc': {
+    en: 'The same infrastructure powers ProofTag — a product verification system for pharmaceuticals, food, chemicals, and luxury goods. A QR scan verifies the entire cold chain in under 2 seconds. No apps, no accounts, no blockchain knowledge required.',
+    es: 'La misma infraestructura impulsa ProofTag — un sistema de verificacion de productos para farmaceuticos, alimentos, quimicos y bienes de lujo. Un escaneo QR verifica toda la cadena de frio en menos de 2 segundos. Sin apps, sin cuentas, sin conocimiento de blockchain.',
+  },
+  'whatIs.howTitle': { en: 'How it works', es: 'Como funciona' },
+  'whatIs.step1': { en: 'Sensors capture data', es: 'Sensores capturan datos' },
+  'whatIs.step1Desc': { en: 'IoT sensors record CO2, temperature, humidity and location in real time.', es: 'Sensores IoT registran CO2, temperatura, humedad y ubicacion en tiempo real.' },
+  'whatIs.step2': { en: 'Data is anchored on-chain', es: 'Datos se anclan on-chain' },
+  'whatIs.step2Desc': { en: 'Readings are compressed into Merkle trees and broadcast to BSV mainnet via OP_RETURN. Cost: ~0.001 USD per record.', es: 'Las lecturas se comprimen en arboles Merkle y se emiten a BSV mainnet via OP_RETURN. Coste: ~0.001 USD por registro.' },
+  'whatIs.step3': { en: 'Anyone can verify', es: 'Cualquiera puede verificar' },
+  'whatIs.step3Desc': { en: 'Take any TXID, query WhatsOnChain, confirm the data. No CarbonChain account needed. The blockchain is the arbiter.', es: 'Toma cualquier TXID, consulta WhatsOnChain, confirma los datos. Sin cuenta CarbonChain. La blockchain es el arbitro.' },
+  'whatIs.faqTitle': { en: 'Frequently Asked Questions', es: 'Preguntas Frecuentes' },
+  'whatIs.q1': { en: 'Can this be faked?', es: 'Se puede falsificar?' },
+  'whatIs.a1': {
+    en: 'Data already written to the blockchain cannot be modified. CarbonChain guarantees the record exists and is verifiable. The quality of the input depends on the sensor — we are honest about what on-chain presence proves and what it does not.',
+    es: 'Los datos ya escritos en la blockchain no se pueden modificar. CarbonChain garantiza que el registro existe y es verificable. La calidad del dato de entrada depende del sensor — somos honestos sobre lo que la presencia on-chain demuestra y lo que no.',
+  },
+  'whatIs.q2': { en: 'Why blockchain and not a database?', es: 'Por que blockchain y no una base de datos?' },
+  'whatIs.a2': {
+    en: 'A database is controlled by whoever operates it. If we delete it, it disappears. On the blockchain, records are public, we do not control them, and anyone can verify without asking us. That is the difference: you do not need to trust us.',
+    es: 'Una base de datos la controla quien la opera. Si nosotros la borramos, desaparece. En la blockchain, los registros son publicos, no los controlamos nosotros, y cualquiera puede verificar sin pedirnos permiso. Esa es la diferencia: no necesitas confiar en nosotros.',
+  },
+  'whatIs.q3': { en: 'Where is the economic value?', es: 'Donde esta el valor economico?' },
+  'whatIs.a3': {
+    en: 'Three layers: verifiable evidence infrastructure for carbon credits ($100B market with trust problems), supply chain verification (pharma, food, chemicals), and verification as a service at less than $0.001 per record.',
+    es: 'Tres capas: infraestructura de evidencia verificable para creditos de carbono (mercado de $100B con problemas de confianza), verificacion de cadena de suministro (farma, alimentos, quimicos), y servicio de verificacion a menos de $0.001 por registro.',
+  },
+  'whatIs.q4': { en: 'What prevents you from manipulating data before uploading?', es: 'Que impide que manipuleis los datos antes de subirlos?' },
+  'whatIs.a4': {
+    en: 'Honest answer: the chain of custody starts at the sensor. We cannot guarantee that the sensor does not lie. What we guarantee is that once recorded, nobody can alter or erase the record. The complete solution requires certified sensors or physical audits — just like any measurement system.',
+    es: 'Respuesta honesta: la cadena de custodia empieza en el sensor. No podemos garantizar que el sensor no mienta. Lo que garantizamos es que una vez registrado, nadie puede alterar ni borrar el registro. La solucion completa requiere sensores certificados o auditorias fisicas — igual que en cualquier sistema de medicion.',
+  },
+  'whatIs.q5': { en: 'Does this scale?', es: 'Esto escala?' },
+  'whatIs.a5': {
+    en: 'BSV is designed to scale. We have validated 60+ TPS in real conditions and 13M+ transactions in a 24h stress test. Each transaction costs fractions of a cent.',
+    es: 'BSV esta disenado para escalar. Hemos validado 60+ TPS en condiciones reales y 13M+ transacciones en un stress test de 24h. Cada transaccion cuesta fracciones de centimo.',
+  },
+  'whatIs.q6': { en: 'Is this in production or just a demo?', es: 'Esto esta en produccion o es solo una demo?' },
+  'whatIs.a6': {
+    en: 'The TXIDs you see on this dashboard are real transactions on the BSV blockchain. Not a mockup. What we do not have yet is a production client with physical sensors — that is the next step.',
+    es: 'Los TXIDs que ves en este dashboard son transacciones reales en la blockchain BSV. No es un mockup. Lo que aun no tenemos es un cliente en produccion con sensores fisicos — ese es el siguiente paso.',
+  },
+  'whatIs.q7': { en: 'Why not show the internal architecture?', es: 'Por que no ensenais la parte interna?' },
+  'whatIs.a7': {
+    en: 'For the same reason a bank does not show you its server room: system security depends on infrastructure being private. What we show you is the public evidence, which is what matters for verifying the system works.',
+    es: 'Por la misma razon que un banco no te ensena su sala de servidores: la seguridad del sistema depende de que la infraestructura sea privada. Lo que te ensenamos es la evidencia publica, que es lo que importa para verificar que el sistema funciona.',
+  },
+  'whatIs.q8': { en: 'Why BSV and not Ethereum, Bitcoin or Solana?', es: 'Por que BSV y no Ethereum, Bitcoin o Solana?' },
+  'whatIs.a8': {
+    en: 'We need three things: cheap transactions, capacity to scale to thousands per second, and a data model that supports OP_RETURN for evidence storage. BSV is the only blockchain that offers all three today.',
+    es: 'Necesitamos tres cosas: transacciones baratas, capacidad de escalar a miles por segundo, y un modelo de datos que soporte OP_RETURN para almacenar evidencia. BSV es la unica blockchain que ofrece las tres cosas a dia de hoy.',
+  },
+  'whatIs.q9': { en: 'What happens if BSV disappears?', es: 'Que pasa si BSV desaparece?' },
+  'whatIs.a9': {
+    en: 'Already recorded data remains verifiable as long as there are nodes maintaining the chain. The protocol is designed so that evidence is independent of any entity. If the landscape changed, the abstraction layer allows migration.',
+    es: 'Los datos ya registrados seguirian siendo verificables mientras haya nodos que mantengan la cadena. El protocolo esta disenado para que la evidencia sea independiente de cualquier entidad. Si el panorama cambiara, la capa de abstraccion permite migrar.',
+  },
+  'whatIs.q10': { en: 'How much does it cost to operate?', es: 'Cuanto cuesta operar?' },
+  'whatIs.a10': {
+    en: 'Each transaction costs fractions of a cent. We do not disclose operational balances. The operating cost is a fraction of what traditional certification systems charge.',
+    es: 'Cada transaccion cuesta fracciones de centimo. No revelamos saldos operativos. El coste operativo es una fraccion de lo que cobran los sistemas de certificacion tradicionales.',
+  },
 } as const;
 
 export type TranslationKey = keyof typeof translations;

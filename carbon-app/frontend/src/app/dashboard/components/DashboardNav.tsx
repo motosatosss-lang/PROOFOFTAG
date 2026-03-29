@@ -2,7 +2,7 @@
 
 import { useI18n } from '../i18n/context';
 
-export type TabId = 'dashboard' | 'impact' | 'fuel' | 'prooftag' | 'about';
+export type TabId = 'dashboard' | 'whatIs' | 'impact' | 'fuel' | 'prooftag' | 'about';
 
 interface DashboardNavProps {
   lastRefreshed: number;
@@ -21,8 +21,9 @@ export default function DashboardNav({ lastRefreshed, activeTab, onTabChange }: 
     return `${Math.floor(secs / 60)}m`;
   }
 
-  const tabs: { id: TabId; labelKey: 'nav.dashboard' | 'nav.impact' | 'nav.fuel' | 'nav.prooftag' | 'nav.about' }[] = [
+  const tabs: { id: TabId; labelKey: 'nav.dashboard' | 'nav.whatIs' | 'nav.impact' | 'nav.fuel' | 'nav.prooftag' | 'nav.about' }[] = [
     { id: 'dashboard', labelKey: 'nav.dashboard' },
+    { id: 'whatIs', labelKey: 'nav.whatIs' },
     { id: 'impact', labelKey: 'nav.impact' },
     { id: 'fuel', labelKey: 'nav.fuel' },
     { id: 'prooftag', labelKey: 'nav.prooftag' },

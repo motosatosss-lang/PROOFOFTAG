@@ -37,6 +37,7 @@ import RecentCertificatesTable from './components/RecentCertificatesTable';
 import QuickVerifyPanel from './components/QuickVerifyPanel';
 import ProtocolReference from './components/ProtocolReference';
 import PublicFooter from './components/PublicFooter';
+import TabWhatIs from './components/TabWhatIs';
 import TabImpact from './components/TabImpact';
 import TabFuel from './components/TabFuel';
 import TabProofTag from './components/TabProofTag';
@@ -145,7 +146,7 @@ function DashboardContent() {
                     <h1 className="font-heading text-4xl md:text-5xl font-black tracking-tight leading-tight mt-6">
                       {t('hero.title')}
                     </h1>
-                    <p className="text-gray-400 mt-3 max-w-lg text-sm leading-relaxed">
+                    <p className="text-gray-500 mt-3 text-sm font-mono tracking-wide">
                       {t('hero.subtitle')}
                     </p>
                   </div>
@@ -170,6 +171,16 @@ function DashboardContent() {
 
             <ProtocolReference />
           </>
+        )}
+
+        {/* ── Tab: What is CarbonChain ────────────────────────── */}
+        {activeTab === 'whatIs' && (
+          <section className="relative">
+            <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: 'url(/images/verify-fingerprint.jpg)', backgroundSize: 'cover', backgroundPosition: 'center', opacity: 0.06 }} />
+            <div className="relative max-w-6xl mx-auto px-6 py-12">
+              <TabWhatIs />
+            </div>
+          </section>
         )}
 
         {/* ── Tab: Impact ────────────────────────────────────── */}
