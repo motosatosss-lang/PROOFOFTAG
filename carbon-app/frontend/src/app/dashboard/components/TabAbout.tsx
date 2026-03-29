@@ -66,10 +66,10 @@ export default function TabAbout() {
       {/* Numbers */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center py-10 border-y border-white/5">
         {[
-          { value: '60+', label: 'TPS' },
+          { value: '856', label: lang === 'es' ? 'Sensores conectados' : 'Connected Sensors' },
           { value: '13M+', label: lang === 'es' ? 'TXs en 24h (stress test)' : 'TXs in 24h (stress test)' },
-          { value: '90%', label: lang === 'es' ? 'Reduccion costes' : 'Cost Reduction' },
-          { value: '$100B', label: lang === 'es' ? 'Mercado objetivo' : 'Addressable Market' },
+          { value: '<$0.001', label: lang === 'es' ? 'Por registro verificable' : 'Per verifiable record' },
+          { value: '60+ TPS', label: lang === 'es' ? 'Rendimiento validado' : 'Validated throughput' },
         ].map(({ value, label }) => (
           <div key={label}>
             <div className="text-3xl font-black text-emerald-400">{value}</div>
