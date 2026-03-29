@@ -57,6 +57,7 @@ function DashboardContent() {
   });
   const [loadState, setLoadState] = useState<DashboardLoadState>('loading');
   const [lastRefreshed, setLastRefreshed] = useState<number>(0);
+  const [usingDemoCerts, setUsingDemoCerts] = useState(false);
 
   const DEMO_STATS: PublicStats = {
     totalCertificates: 48,
@@ -88,7 +89,9 @@ function DashboardContent() {
     const publicStats = await fetchPublicStats(certs.length, networkStatus.blockHeight);
 
     // Use real certs if oracle responds, otherwise show demo data
-    setCertificates(certs.length > 0 ? certs : DEMO_CERTS);
+    const isDemo = certs.length === 0;
+    setCertificates(isDemo ? DEMO_CERTS : certs);
+    setUsingDemoCerts(isDemo);
     setNetwork(networkStatus);
 
     const finalStats = publicStats ?? {
@@ -162,7 +165,7 @@ function DashboardContent() {
             </section>
 
             <section className="max-w-6xl mx-auto px-6 pb-10">
-              <RecentCertificatesTable certificates={certificates} loading={isLoading} />
+              <RecentCertificatesTable certificates={certificates} loading={isLoading} isDemo={usingDemoCerts} />
             </section>
 
             <section className="max-w-6xl mx-auto px-6 pb-16">

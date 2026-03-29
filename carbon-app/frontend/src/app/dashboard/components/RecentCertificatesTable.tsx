@@ -7,6 +7,7 @@ import { useI18n } from '../i18n/context';
 interface RecentCertificatesTableProps {
   certificates: PublicCertificate[];
   loading: boolean;
+  isDemo?: boolean;
 }
 
 function shortTxid(txid: string): string {
@@ -31,14 +32,9 @@ function CertRow({ cert }: { cert: PublicCertificate }) {
   return (
     <tr className="border-b border-white/5 hover:bg-white/[0.03] transition-colors">
       <td className="py-3 px-6">
-        <a
-          href={`https://whatsonchain.com/tx/${cert.txid}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-mono text-xs text-emerald-400 hover:text-emerald-300 transition-colors"
-        >
+        <span className="font-mono text-xs text-emerald-400">
           {shortTxid(cert.txid)}
-        </a>
+        </span>
       </td>
       <td className="py-3 px-3">
         <span
@@ -73,6 +69,7 @@ function CertRow({ cert }: { cert: PublicCertificate }) {
 export default function RecentCertificatesTable({
   certificates,
   loading,
+  isDemo = false,
 }: RecentCertificatesTableProps) {
   const { t } = useI18n();
   const configured = isOracleConfigured();
@@ -80,9 +77,16 @@ export default function RecentCertificatesTable({
   return (
     <div className="bg-gray-900/60 border border-white/10 rounded-2xl overflow-hidden">
       <div className="px-6 py-5 border-b border-white/5 flex items-center justify-between">
-        <div>
-          <h2 className="text-base font-bold">{t('certs.title')}</h2>
-          <p className="text-xs text-gray-500 mt-0.5">{t('certs.subtitle')}</p>
+        <div className="flex items-center gap-3">
+          <div>
+            <h2 className="text-base font-bold">{t('certs.title')}</h2>
+            <p className="text-xs text-gray-500 mt-0.5">{t('certs.subtitle')}</p>
+          </div>
+          {isDemo && (
+            <span className="px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-xs text-amber-400 font-medium">
+              {t('certs.demoLabel')}
+            </span>
+          )}
         </div>
         {loading && configured && (
           <div className="flex items-center gap-2 text-xs text-gray-600">

@@ -30,7 +30,7 @@ export default function TabImpact() {
         <StatCard label={t('impact.co2Label')} value="142.7" sub="tons" color="text-emerald-400" />
         <StatCard label={t('impact.txLabel')} value="48,291" color="text-blue-400" />
         <StatCard label={t('impact.sensorsLabel')} value="856" color="text-purple-400" />
-        <StatCard label={t('impact.tpsLabel')} value="12.4" sub="batch/s" color="text-yellow-400" />
+        <StatCard label={t('impact.tpsLabel')} value="12.4" sub="batch/s (sustained)" color="text-yellow-400" />
       </div>
 
       {/* Network Health */}
@@ -42,8 +42,8 @@ export default function TabImpact() {
           <div className="space-y-3">
             <div className="flex justify-between"><span className="text-gray-400 text-sm">{t('impact.currentTps')}</span><span className="text-white font-semibold">12.4</span></div>
             <div className="flex justify-between"><span className="text-gray-400 text-sm">{t('impact.avgTps')}</span><span className="text-white font-semibold">8.7</span></div>
-            <div className="flex justify-between"><span className="text-gray-400 text-sm">{t('impact.peakTps')}</span><span className="text-white font-semibold">63.6</span></div>
-            <div className="flex justify-between"><span className="text-gray-400 text-sm">{t('impact.target')}</span><span className="text-emerald-400 font-semibold">60+</span></div>
+            <div className="flex justify-between"><span className="text-gray-400 text-sm">{t('impact.peakTps')}</span><span className="text-white font-semibold">63.6 batch/s</span></div>
+            <div className="flex justify-between"><span className="text-gray-400 text-sm">{t('impact.target')}</span><span className="text-emerald-400 font-semibold">60+ batch/s</span></div>
           </div>
         </div>
 
@@ -88,7 +88,7 @@ export default function TabImpact() {
             { city: 'Tokyo', co2: '408 ppm' },
             { city: 'Berlin', co2: '399 ppm' },
             { city: 'Nairobi', co2: '387 ppm' },
-            { city: `+846 ${t('impact.moreStations')}`, co2: '—' },
+            { city: `+847 ${t('impact.moreStations')}`, co2: '—' },
           ].map((s) => (
             <div key={s.city} className="bg-white/[0.03] border border-white/5 rounded-xl px-4 py-3 flex items-center gap-3">
               <img src="/images/sensor-icon.png" alt="" className="w-8 h-8 opacity-60 flex-shrink-0" />

@@ -289,7 +289,7 @@ function WalletPanel({ wallet, onConnect }: { wallet: WalletInfo | null; onConne
   const [wifInput, setWifInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  const API_URL = process.env.NEXT_PUBLIC_TERRANODE_API_URL || 'http://localhost:3005';
+  const API_URL = process.env.NEXT_PUBLIC_TERRANODE_API_URL || '';
 
   const generateWallet = async () => {
     setLoading(true);
@@ -446,8 +446,8 @@ export default function TerranodePage() {
   const [tpsHistory, setTpsHistory] = useState<Array<{ elapsedSec: number; tps: number }>>([]);
   const [phase, setPhase] = useState<'select' | 'running' | 'complete'>('select');
   const wsRef = useRef<WebSocket | null>(null);
-  const WS_URL = process.env.NEXT_PUBLIC_TERRANODE_WS_URL || 'ws://localhost:3005';
-  const API_URL = process.env.NEXT_PUBLIC_TERRANODE_API_URL || 'http://localhost:3005';
+  const WS_URL = process.env.NEXT_PUBLIC_TERRANODE_WS_URL || '';
+  const API_URL = process.env.NEXT_PUBLIC_TERRANODE_API_URL || '';
 
   const launchTest = useCallback(async () => {
     if (!selectedTemplate || !wallet) return;

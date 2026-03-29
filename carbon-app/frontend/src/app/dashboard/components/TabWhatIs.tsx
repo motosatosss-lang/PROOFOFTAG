@@ -105,7 +105,7 @@ export default function TabWhatIs() {
       <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center py-8 border-y border-white/5">
         {[
           { value: '856', label: 'Sensors' },
-          { value: '60+ TPS', label: 'Throughput' },
+          { value: '63.6', label: 'Peak batch/s' },
           { value: '13M+', label: 'Stress test TXs' },
           { value: '<$0.001', label: 'Per record' },
         ].map(({ value, label }) => (

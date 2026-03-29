@@ -88,20 +88,23 @@ export default function DashboardNav({ lastRefreshed, activeTab, onTabChange }: 
       </div>
 
       {/* Mobile tab bar */}
-      <div className="md:hidden flex items-center gap-1 px-4 pb-2 overflow-x-auto">
-        {tabs.map((tab) => (
-          <button
-            key={tab.id}
-            onClick={() => onTabChange(tab.id)}
-            className={`px-3 py-1 rounded-lg text-xs transition-colors whitespace-nowrap ${
-              activeTab === tab.id
-                ? 'text-white font-semibold bg-white/10'
-                : 'text-gray-500 hover:text-white'
-            }`}
-          >
-            {t(tab.labelKey)}
-          </button>
-        ))}
+      <div className="md:hidden relative">
+        <div className="flex items-center gap-1 px-4 pb-2 overflow-x-auto scrollbar-none">
+          {tabs.map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => onTabChange(tab.id)}
+              className={`px-3 py-1 rounded-lg text-xs transition-colors whitespace-nowrap ${
+                activeTab === tab.id
+                  ? 'text-white font-semibold bg-white/10'
+                  : 'text-gray-500 hover:text-white'
+              }`}
+            >
+              {t(tab.labelKey)}
+            </button>
+          ))}
+        </div>
+        <div className="absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-gray-950 to-transparent pointer-events-none" />
       </div>
     </nav>
   );

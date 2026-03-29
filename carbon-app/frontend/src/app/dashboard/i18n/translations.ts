@@ -197,6 +197,11 @@ const translations = {
   'fuel.depositAddress': { en: 'Deposit address', es: 'Dirección de depósito' },
   'fuel.copy': { en: 'Copy address', es: 'Copiar dirección' },
   'fuel.copied': { en: 'Copied!', es: '¡Copiado!' },
+  'fuel.demoNotice': {
+    en: 'Public preview — deposits not active yet. Address will be published when funding opens.',
+    es: 'Vista previa pública — depósitos no activos aún. La dirección se publicará cuando se abra la financiación.',
+  },
+  'certs.demoLabel': { en: 'Illustrative', es: 'Ilustrativo' },
   'fuel.yourDeposit': { en: 'Your deposit generates:', es: 'Tu depósito genera:' },
   'fuel.donorsTitle': { en: 'Donors', es: 'Donantes' },
   'fuel.active': { en: 'active', es: 'activos' },

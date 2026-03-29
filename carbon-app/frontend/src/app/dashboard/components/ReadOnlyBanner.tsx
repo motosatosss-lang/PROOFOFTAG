@@ -22,7 +22,7 @@ export default function ReadOnlyBanner({ position = 'top' }: { position?: 'top' 
       setTimeout(() => {
         setTick((t) => t + 1);
         setVisible(true);
-      }, 400);
+      }, 300);
     }, 4000);
     return () => clearInterval(timerRef.current);
   }, []);

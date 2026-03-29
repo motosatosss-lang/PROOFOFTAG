@@ -10,7 +10,7 @@ import Link from 'next/link';
  * environmental evidence on the BSV blockchain.
  *
  * Public page (no sidebar, no auth).
- * Calls Verify Service API at http://localhost:3007/api/verify/
+ * Calls Verify Service API (configured via NEXT_PUBLIC_VERIFY_API_URL)
  */
 
 import { VERIFY_API_URL } from '../../config/api';
@@ -276,8 +276,8 @@ export default function VerifyPage() {
 
       if (isNetworkError) {
         setErrorMsg(
-          'Could not connect to the Verify Service (localhost:3007). '
-          + 'Make sure the service is running: cd oracle && npm run verify:service'
+          'Verify Service is not available. '
+          + 'The service may not be configured for this environment.'
         );
       } else {
         setErrorMsg(

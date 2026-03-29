@@ -15,7 +15,7 @@ import GenerateButton from '../../components/evidence/GenerateButton';
  * NO es un dashboard técnico. Es un documento verificable.
  */
 
-const API_URL = process.env.NEXT_PUBLIC_EP_API_URL || 'http://localhost:3004';
+const API_URL = process.env.NEXT_PUBLIC_EP_API_URL || '';
 
 interface EvidencePack {
   id: string;

@@ -2,19 +2,19 @@
 
 import { useI18n } from '../i18n/context';
 
-const PROTOCOL_TABLE = [
-  { label: 'Network', value: 'Bitcoin SV Mainnet' },
-  { label: 'MAP App Tag', value: 'app=carbonchain' },
-  { label: 'TX size (single)', value: '~195 bytes' },
-  { label: 'TX size (batch header)', value: '91 bytes binary' },
-  { label: 'Fee rate', value: '0.5 sat/byte (ARC)' },
-  { label: 'Batch engine', value: 'Zig SHA-256 (38ns/op)' },
-  { label: 'Signing', value: 'ECDSA secp256k1' },
-  { label: 'Broadcaster', value: 'ARC' },
-];
-
 export default function ProtocolReference() {
-  const { t } = useI18n();
+  const { lang, t } = useI18n();
+
+  const PROTOCOL_TABLE = [
+    { label: lang === 'es' ? 'Red' : 'Network', value: 'Bitcoin SV Mainnet' },
+    { label: 'MAP App Tag', value: 'app=carbonchain' },
+    { label: lang === 'es' ? 'Tamaño TX (individual)' : 'TX size (single)', value: '~195 bytes' },
+    { label: lang === 'es' ? 'Tamaño TX (batch)' : 'TX size (batch header)', value: '91 bytes binary' },
+    { label: lang === 'es' ? 'Tasa de comisión' : 'Fee rate', value: '0.5 sat/byte (ARC)' },
+    { label: lang === 'es' ? 'Motor de batch' : 'Batch engine', value: 'Zig SHA-256 (38ns/op)' },
+    { label: lang === 'es' ? 'Firma' : 'Signing', value: 'ECDSA secp256k1' },
+    { label: lang === 'es' ? 'Emisor' : 'Broadcaster', value: 'ARC' },
+  ];
 
   const steps = [
     { step: '01', icon: '📡', title: t('protocol.step1Title'), desc: t('protocol.step1Desc') },

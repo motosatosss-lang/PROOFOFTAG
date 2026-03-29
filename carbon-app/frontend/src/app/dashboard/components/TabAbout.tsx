@@ -69,7 +69,7 @@ export default function TabAbout() {
           { value: '856', label: t('about.connectedSensors') },
           { value: '13M+', label: t('about.stressTestTxs') },
           { value: '<$0.001', label: t('about.perRecord') },
-          { value: '60+ TPS', label: t('about.validatedThroughput') },
+          { value: '63.6', label: t('about.validatedThroughput') + ' (peak batch/s)' },
         ].map(({ value, label }) => (
           <div key={label}>
             <div className="text-3xl font-black text-emerald-400">{value}</div>
