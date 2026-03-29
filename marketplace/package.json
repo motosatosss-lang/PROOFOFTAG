@@ -1,0 +1,37 @@
+{
+  "name": "prompt-marketplace",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc && tsc-alias",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "migrate": "tsx scripts/migrate.ts",
+    "seed": "tsx scripts/seed-catalog.ts",
+    "deploy:contract": "tsx scripts/deploy-contract.ts",
+    "inscribe": "tsx scripts/inscribe-prompt.ts"
+  },
+  "dependencies": {
+    "@bsv/sdk": "^2.0.13",
+    "@fastify/rate-limit": "^10.2.0",
+    "@fastify/static": "^8.3.0",
+    "dotenv": "^16.4.7",
+    "fastify": "^5.2.0",
+    "scrypt-ts": "^1.3.0",
+    "sql.js": "^1.11.0",
+    "uuid": "^9.0.1",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/sql.js": "^1.4.9",
+    "@types/uuid": "^9.0.8",
+    "tsc-alias": "^1.8.10",
+    "tsx": "^4.19.0",
+    "typescript": "^5.9.3",
+    "vitest": "^3.0.0"
+  }
+}
