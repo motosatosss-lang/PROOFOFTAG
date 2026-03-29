@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useI18n } from '../i18n/context';
 
 function generateTxid(): string {
@@ -13,10 +13,18 @@ function generateTxid(): string {
 export default function ReadOnlyBanner({ position = 'top' }: { position?: 'top' | 'inline' }) {
   const { lang } = useI18n();
   const [tick, setTick] = useState(0);
+  const [visible, setVisible] = useState(true);
+  const timerRef = useRef<ReturnType<typeof setInterval>>();
 
   useEffect(() => {
-    const id = setInterval(() => setTick((t) => t + 1), 4000);
-    return () => clearInterval(id);
+    timerRef.current = setInterval(() => {
+      setVisible(false);
+      setTimeout(() => {
+        setTick((t) => t + 1);
+        setVisible(true);
+      }, 400);
+    }, 4000);
+    return () => clearInterval(timerRef.current);
   }, []);
 
   const cities = ['Madrid', 'London', 'Singapore', 'Sydney', 'Nairobi', 'Tokyo', 'Berlin', 'New York', 'Amazonia'];
@@ -33,7 +41,7 @@ export default function ReadOnlyBanner({ position = 'top' }: { position?: 'top' 
       <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-1 text-xs text-gray-600">
         <span className="flex items-center gap-1.5">
           <span className="w-1 h-1 rounded-full bg-emerald-700 inline-block" />
-          {lang === 'es' ? 'Panel publico · Solo lectura' : 'Public dashboard · Read-only'}
+          {lang === 'es' ? 'Panel público · Solo lectura' : 'Public dashboard · Read-only'}
         </span>
       </div>
     );
@@ -44,7 +52,9 @@ export default function ReadOnlyBanner({ position = 'top' }: { position?: 'top' 
       <div className="max-w-6xl mx-auto px-6 py-1.5 flex items-center justify-center gap-3">
         <span className="flex items-center gap-2">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse flex-shrink-0" />
-          <span className="text-xs text-gray-500 font-mono truncate transition-all duration-500">
+          <span
+            className={`text-xs text-gray-500 font-mono truncate transition-opacity duration-300 ${visible ? 'opacity-100' : 'opacity-0'}`}
+          >
             {liveText}
           </span>
         </span>

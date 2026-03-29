@@ -10,7 +10,7 @@ function FaqItem({ q, a }: { q: string; a: string }) {
     <div className="border border-white/10 rounded-xl overflow-hidden">
       <button
         onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between px-6 py-4 text-left hover:bg-white/[0.03] transition-colors"
+        className="w-full flex items-center justify-between px-6 py-4 text-left hover:bg-white/[0.03] transition-all focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none"
       >
         <span className="text-sm font-semibold text-white pr-4">{q}</span>
         <span className={`text-emerald-400 text-lg flex-shrink-0 transition-transform ${open ? 'rotate-45' : ''}`}>+</span>

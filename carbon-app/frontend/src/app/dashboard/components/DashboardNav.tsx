@@ -41,7 +41,7 @@ export default function DashboardNav({ lastRefreshed, activeTab, onTabChange }: 
             <button
               key={tab.id}
               onClick={() => onTabChange(tab.id)}
-              className={`px-3 py-1.5 rounded-lg text-sm transition-colors whitespace-nowrap ${
+              className={`px-3 py-1.5 rounded-lg text-sm transition-colors whitespace-nowrap focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none ${
                 activeTab === tab.id
                   ? 'text-white font-semibold bg-white/10'
                   : 'text-gray-400 hover:text-white hover:bg-white/5'

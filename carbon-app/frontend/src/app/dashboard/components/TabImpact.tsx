@@ -37,37 +37,37 @@ export default function TabImpact() {
       <div className="grid md:grid-cols-3 gap-4">
         <div className="bg-gray-900/60 border border-white/10 rounded-2xl p-6">
           <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-4">
-            {lang === 'es' ? 'Rendimiento' : 'Performance'}
+            {t('impact.performance')}
           </h3>
           <div className="space-y-3">
-            <div className="flex justify-between"><span className="text-gray-400 text-sm">{lang === 'es' ? 'TPS actual' : 'Current TPS'}</span><span className="text-white font-semibold">12.4</span></div>
-            <div className="flex justify-between"><span className="text-gray-400 text-sm">{lang === 'es' ? 'TPS medio' : 'Avg TPS'}</span><span className="text-white font-semibold">8.7</span></div>
-            <div className="flex justify-between"><span className="text-gray-400 text-sm">{lang === 'es' ? 'TPS pico' : 'Peak TPS'}</span><span className="text-white font-semibold">63.6</span></div>
-            <div className="flex justify-between"><span className="text-gray-400 text-sm">{lang === 'es' ? 'Objetivo' : 'Target'}</span><span className="text-emerald-400 font-semibold">60+</span></div>
+            <div className="flex justify-between"><span className="text-gray-400 text-sm">{t('impact.currentTps')}</span><span className="text-white font-semibold">12.4</span></div>
+            <div className="flex justify-between"><span className="text-gray-400 text-sm">{t('impact.avgTps')}</span><span className="text-white font-semibold">8.7</span></div>
+            <div className="flex justify-between"><span className="text-gray-400 text-sm">{t('impact.peakTps')}</span><span className="text-white font-semibold">63.6</span></div>
+            <div className="flex justify-between"><span className="text-gray-400 text-sm">{t('impact.target')}</span><span className="text-emerald-400 font-semibold">60+</span></div>
           </div>
         </div>
 
         <div className="bg-gray-900/60 border border-white/10 rounded-2xl p-6">
           <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-4">
-            {lang === 'es' ? 'Economia' : 'Economy'}
+            {t('impact.economy')}
           </h3>
           <div className="space-y-3">
-            <div className="flex justify-between"><span className="text-gray-400 text-sm">{lang === 'es' ? 'Comisiones totales' : 'Total fees'}</span><span className="text-white font-semibold">4,731 sats</span></div>
+            <div className="flex justify-between"><span className="text-gray-400 text-sm">{t('impact.totalFees')}</span><span className="text-white font-semibold">4,731 sats</span></div>
             <div className="flex justify-between"><span className="text-gray-400 text-sm">Fee rate</span><span className="text-white font-semibold">0.5 sat/byte</span></div>
-            <div className="flex justify-between"><span className="text-gray-400 text-sm">{lang === 'es' ? 'Coste/TX' : 'Cost/TX'}</span><span className="text-white font-semibold">~98 sats</span></div>
+            <div className="flex justify-between"><span className="text-gray-400 text-sm">{t('impact.costTx')}</span><span className="text-white font-semibold">~98 sats</span></div>
             <div className="flex justify-between"><span className="text-gray-400 text-sm">TXs/BSV</span><span className="text-emerald-400 font-semibold">~1,075,268</span></div>
           </div>
         </div>
 
         <div className="bg-gray-900/60 border border-white/10 rounded-2xl p-6">
           <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-4">
-            {lang === 'es' ? 'Impacto Global' : 'Global Impact'}
+            {t('impact.globalImpact')}
           </h3>
           <div className="space-y-3">
             <div className="flex justify-between"><span className="text-gray-400 text-sm">CO2 total</span><span className="text-white font-semibold">142.7 t</span></div>
             <div className="flex justify-between"><span className="text-gray-400 text-sm">TXs</span><span className="text-white font-semibold">48,291</span></div>
-            <div className="flex justify-between"><span className="text-gray-400 text-sm">{lang === 'es' ? 'Tasa de exito' : 'Success rate'}</span><span className="text-white font-semibold">99.2%</span></div>
-            <div className="flex justify-between"><span className="text-gray-400 text-sm">{lang === 'es' ? 'Red' : 'Network'}</span><span className="text-emerald-400 font-semibold">BSV Mainnet</span></div>
+            <div className="flex justify-between"><span className="text-gray-400 text-sm">{t('impact.successRate')}</span><span className="text-white font-semibold">99.2%</span></div>
+            <div className="flex justify-between"><span className="text-gray-400 text-sm">{t('impact.network')}</span><span className="text-emerald-400 font-semibold">BSV Mainnet</span></div>
           </div>
         </div>
       </div>
@@ -75,7 +75,7 @@ export default function TabImpact() {
       {/* Sensor locations */}
       <div className="bg-gray-900/60 border border-white/10 rounded-2xl p-6">
         <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-4">
-          {lang === 'es' ? 'Estaciones de Sensores' : 'Sensor Stations'}
+          {t('impact.sensorStations')}
         </h3>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
           {[
@@ -88,7 +88,7 @@ export default function TabImpact() {
             { city: 'Tokyo', co2: '408 ppm' },
             { city: 'Berlin', co2: '399 ppm' },
             { city: 'Nairobi', co2: '387 ppm' },
-            { city: lang === 'es' ? '+846 mas' : '+846 more', co2: '—' },
+            { city: `+846 ${t('impact.moreStations')}`, co2: '—' },
           ].map((s) => (
             <div key={s.city} className="bg-white/[0.03] border border-white/5 rounded-xl px-4 py-3 flex items-center gap-3">
               <img src="/images/sensor-icon.png" alt="" className="w-8 h-8 opacity-60 flex-shrink-0" />

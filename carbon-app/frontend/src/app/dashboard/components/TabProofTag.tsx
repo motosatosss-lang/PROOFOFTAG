@@ -225,7 +225,7 @@ export default function TabProofTag() {
         <p className="text-gray-400 text-center mb-8 max-w-lg mx-auto text-sm">{t('prooftag.sectorsDesc')}</p>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {sectors.map(({ label, range, desc, dot }) => (
-            <div key={label} className="bg-white/[0.03] border border-white/10 rounded-lg p-5 hover:border-white/20 transition">
+            <div key={label} className="bg-white/[0.03] border border-white/10 rounded-lg p-5 hover:border-white/20 hover:bg-white/[0.05] hover:scale-[1.01] transition-all">
               <div className="flex items-center gap-3 mb-2">
                 <div className={`w-2 h-2 rounded-full ${dot}`} />
                 <span className="font-semibold">{label}</span>

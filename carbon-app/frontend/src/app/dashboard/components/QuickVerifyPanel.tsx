@@ -59,7 +59,7 @@ export default function QuickVerifyPanel() {
         <button
           onClick={handleVerify}
           disabled={state === 'loading' || input.trim().length === 0}
-          className="px-6 py-3 bg-emerald-600 hover:bg-emerald-500 disabled:bg-gray-800 disabled:text-gray-600 text-white font-semibold rounded-xl text-sm transition-colors whitespace-nowrap"
+          className="px-6 py-3 bg-emerald-600 hover:bg-emerald-500 disabled:bg-gray-800 disabled:text-gray-600 disabled:cursor-not-allowed text-white font-semibold rounded-xl text-sm transition-colors whitespace-nowrap focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none"
         >
           {state === 'loading' ? (
             <span className="flex items-center gap-2">
