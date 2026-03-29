@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+.env
+.env.local
+.env.production
+.env.*.local
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+frontend_dev.log
